@@ -27,7 +27,9 @@ python server.py
 
 Windows 可将 MSYS2 UCRT64 的 `bin` 目录加入 PATH，也可通过环境变量 `CC` 指定编译器。C++ 还需要配套的 `g++` 或 `clang++`。接口与示例说明见 [C/C++ 控制器接口](workspace-api.md)。
 
-工作区与 SDK 源自 GateCar Simulator，版权声明见 [工作区许可证](LICENSE_gatecar_workspace.txt)。CodeMirror 及其依赖的许可随 [编辑器资源](vendor/LICENSE_codemirror.txt) 提供。
+Copyright (c) 2026 GateCar Simulator contributors
+
+本工作区与 SDK 采用 [GPL-3.0-only](LICENSE_gatecar_workspace.txt)。CodeMirror 及其依赖的许可随 [编辑器资源](vendor/LICENSE_codemirror.txt) 提供。
 
 这是平面差速运动学＋轮速一阶延迟，不包含真实侧滑、载荷转移、轮胎抓地、砖障接触冲击、坡道俯仰/防倾翻、负压、电磁接收和电源电流。相机为平面针孔投影，未实车标定。图上的坡、砖、门位用于展示及相机图像，演示现在按已知地图规划绕砖；显示过坡仍不代表真实越障验证。
 

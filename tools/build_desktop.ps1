@@ -26,8 +26,9 @@ try {
     foreach ($asset in @('threewheel/assets','threewheel/vendor','threewheel/data','threewheel/sdk','threewheel/examples','gatecar_plugins/web','gatecar_updates','control_src','sdk','examples','web/assets')) {
         $bundleArgs += @('--add-data',($asset+';'+$asset))
     }
-    foreach ($asset in @('core_bridge.c','room_track.json')) { $bundleArgs += @('--add-data',($asset+';.')) }
-    Get-ChildItem -LiteralPath 'threewheel' -File | Where-Object { $_.Extension -in '.js','.css','.html','.md' -or $_.Name -eq 'example_controller.py' } | ForEach-Object {
+    foreach ($asset in @('core_bridge.c','room_track.json','LICENSE','NOTICE.md')) { $bundleArgs += @('--add-data',($asset+';.')) }
+    $bundleArgs += @('--add-data','web/vendor/LICENSE_three.txt;web/vendor')
+    Get-ChildItem -LiteralPath 'threewheel' -File | Where-Object { $_.Extension -in '.js','.css','.html','.md' -or $_.Name -in 'example_controller.py','LICENSE_gatecar_workspace.txt' } | ForEach-Object {
         $bundleArgs += @('--add-data',($_.FullName+';threewheel'))
     }
     $bundleArgs += 'desktop.py'

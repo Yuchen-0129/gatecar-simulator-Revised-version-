@@ -273,4 +273,10 @@ python test_multigate.py
 
 源码 ZIP 包含运行源码、SDK、示例、地图、GLB、前端库、插件开发指南和 `tools/create_plugin.py` 脚手架；不含测试/发布工具、导入项目、日志、本机用户路径或编译库。Windows EXE 作为独立附件提供。仓库开发者可运行 `python tools/package_release.py` 生成源码包；桌面构建见 [统一 APP 与模块接入](docs/UNIFIED_APP.md)。
 
-来源和许可证见 [NOTICE.md](NOTICE.md)。
+## 许可证
+
+Copyright (c) 2026 GateCar Simulator contributors
+
+GateCar Simulator 及其三轮工作区、SDK 和项目自有示例采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`）。第三方组件和用户导入的代码保留各自的权利及许可，详见 [NOTICE.md](NOTICE.md)。
+
+获取某个发布版的完整源码和构建脚本，请在 [Releases](https://github.com/qq735/gatecar-simulator/releases) 中选择与可执行文件相同的标签，下载 GitHub 提供的 **Source code** 归档。已发布版本的许可以对应标签中的声明为准。

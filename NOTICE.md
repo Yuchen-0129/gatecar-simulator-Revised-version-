@@ -1,5 +1,9 @@
 # 来源与范围
 
+Copyright (c) 2026 GateCar Simulator contributors
+
+本项目自有代码采用 [GPL-3.0-only](LICENSE)。三轮工作区的 [Three.js](threewheel/vendor/LICENSE_three.txt) 和 [CodeMirror](threewheel/vendor/LICENSE_codemirror.txt) 等依赖保留各自的许可。
+
 - 仿真服务、地图、磁场和车辆模型、网页、用户代码SDK及示例由本项目整理和实现。
 - 内置`control_src`是本项目的可移植控制逻辑快照。主车方案研究参考了[Lscyzq/HFK_STC32G144K](https://github.com/Lscyzq/HFK_STC32G144K)，参考提交为`6825bf1126439091bc6a39d0c59c1e01aaba79e3`，原项目作者Lscyzq。本包没有打包其完整Keil工程、逐飞驱动库或预编译LIB，不代表获得上游作者的验证或背书。
 - Three.js及其GLTFLoader、OrbitControls、BufferGeometryUtils保留在`web/vendor`，MIT声明见`web/vendor/LICENSE_three.txt`。
