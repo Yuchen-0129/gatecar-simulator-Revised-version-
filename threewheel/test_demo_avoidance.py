@@ -12,12 +12,12 @@ class DemoAvoidanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.track=Track(ROOT/'data/course.json')
 
-    def test_four_metre_limit_and_reject_above(self):
+    def test_ten_metre_limit_and_reject_above(self):
         s=Simulator(self.track)
         try:
-            s.reset(dict(speed_m_s=4,manual_left_m_s=4,manual_right_m_s=-4,max_wheel_speed_m_s=4))
+            s.reset(dict(speed_m_s=10,manual_left_m_s=10,manual_right_m_s=-10,max_wheel_speed_m_s=10))
             for key in('speed_m_s','max_wheel_speed_m_s'):
-                with self.assertRaises(ValueError):s.reset({key:4.01})
+                with self.assertRaises(ValueError):s.reset({key:10.01})
         finally:s.close()
 
     def test_manual_four_metre_contact_stops_before_overlap(self):

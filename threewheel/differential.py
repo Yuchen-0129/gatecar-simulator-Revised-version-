@@ -28,7 +28,7 @@ class Simulator:
         self.workspace_active=False
         self.config=dict(mode='demo',profile='cad137',wheelbase_m=.137,track_width_m=.155,
                          rear_wheel_diameter_m=.064,front_wheel_diameter_m=.058,
-                         max_wheel_speed_m_s=4.,motor_tau_s=.14,speed_m_s=4.,
+                         max_wheel_speed_m_s=10.,motor_tau_s=.14,speed_m_s=10.,
                          manual_left_m_s=.4,manual_right_m_s=.4,camera_noise=0.,gyro_noise_deg_s=0.,
                          camera_height_m=.20,camera_pitch_deg=30.,camera_hfov_deg=70.,
                          camera_delay_ms=0.,motor_deadzone=0.,
@@ -48,11 +48,11 @@ class Simulator:
         if cfg['mode']not in('demo','manual','user_code'):raise ValueError('无效模式。')
         if cfg['profile']not in('cad137','rule150'):raise ValueError('无效轴距配置。')
         cfg['wheelbase_m']=.137 if cfg['profile']=='cad137'else .15
-        limits={'speed_m_s':(0,4),'manual_left_m_s':(-4,4),'manual_right_m_s':(-4,4),
+        limits={'speed_m_s':(0,10),'manual_left_m_s':(-10,10),'manual_right_m_s':(-10,10),
                 'camera_noise':(0,60),'gyro_noise_deg_s':(0,30),'motor_tau_s':(0,1),
-                'camera_height_m':(.08,.45),'camera_pitch_deg':(10,65),'camera_hfov_deg':(35,110),
+                'camera_height_m':(.08,.45),'camera_pitch_deg':(10,65),'camera_hfov_deg':(30,140),
                 'camera_delay_ms':(0,150),'motor_deadzone':(0,.30),
-                'track_width_m':(.12,.3),'max_wheel_speed_m_s':(.1,4),'counts_per_m':(100,100000),
+                'track_width_m':(.12,.3),'max_wheel_speed_m_s':(.1,10),'counts_per_m':(100,100000),
                 'seed':(0,1000000)}
         for key,(lo,hi)in limits.items():
             value=cfg[key]
@@ -206,8 +206,8 @@ class Simulator:
     def prepare_collision_test(self,scenario,speed):
         if scenario not in ('brick','wall','brick_oblique'):
             raise ValueError('请选择碰撞场景。')
-        if type(speed) not in (float,int) or not math.isfinite(speed) or not .15<=speed<=4:
-            raise ValueError('测试速度须在 0.15～4 m/s。')
+        if type(speed) not in (float,int) or not math.isfinite(speed) or not .15<=speed<=10:
+            raise ValueError('测试速度须在 0.15～10 m/s。')
         cfg=self.reset_config(dict(mode='manual',speed_m_s=speed,manual_left_m_s=speed,manual_right_m_s=speed))
         if scenario=='wall':
             poses=[]

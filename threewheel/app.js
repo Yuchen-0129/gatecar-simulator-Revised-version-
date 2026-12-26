@@ -83,9 +83,19 @@ async function runWorkspace(files){
   return result.diagnostics||'';
  });
 }
+function calibrationNumber(input){
+ let text=String(input.value??'').trim()
+  .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+  .replace(/[．。]/g,'.').replace(/[，]/g,',')
+  .replace(/[°º度\s]/g,'');
+ if(text.includes(','))text=text.replace(/,/g,'.');
+ if(!text)return NaN;
+ const value=Number(text);
+ return Number.isFinite(value)?value:NaN;
+}
 function configuration(){
  const calibration={};
- for(const key of calibrationKeys){const input=$(key),value=input.valueAsNumber;if(!Number.isFinite(value)||value<Number(input.min)||value>Number(input.max)){input.reportValidity();throw Error('请检查标定参数：'+input.parentElement.textContent.trim());}calibration[key]=value;}
+ for(const key of calibrationKeys){const input=$(key),value=calibrationNumber(input),min=Number(input.min),max=Number(input.max);if(!Number.isFinite(value)||value<min||value>max){input.reportValidity();throw Error('请检查标定参数：'+input.parentElement.textContent.trim()+'（请填写 '+min+'～'+max+' 之间的数字，不要输入单位或 °）');}calibration[key]=value;}
  return{drive_model:$('driveModel').value,legacy_course:$('legacyCourse').value,gate_mode:$('gateMode').value,mode:$('mode').value,profile:$('profile').value,speed_m_s:Number($('speed').value),manual_left_m_s:Number($('left').value),manual_right_m_s:Number($('right').value),camera_noise:Number($('noise').value),...calibration};
 }
 function syncCalibration(config){
@@ -118,7 +128,7 @@ async function step20(){
 async function collisionTest(){
  if(mutationPending)return;
  const input=$('collisionSpeed'),speed=input.valueAsNumber;
- if(!Number.isFinite(speed)||speed<.15||speed>4){input.reportValidity();return;}
+ if(!Number.isFinite(speed)||speed<.15||speed>10){input.reportValidity();return;}
  try{await exclusive(async()=>{
   snapshot=await api('/api/collision-test',{scenario:$('collisionScenario').value,speed_m_s:speed});
   if(Number.isFinite(snapshot.config?.speed_m_s)){$('speed').value=snapshot.config.speed_m_s;$('speedOut').textContent=snapshot.config.speed_m_s.toFixed(2)+' m/s';}
